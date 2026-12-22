@@ -358,14 +358,24 @@ for f in (
 end
 
 #Single-argument funtions that require dimensionless input and produce dimensionless output
-#Note that dimensionless input for angles are "radians" so functiosn like "sind" don't apply
+#Note that dimensionless input for angles are "radians"
 for f in (
-        :sin, :cos, :tan, :sinh, :cosh, :tanh, :asin, :acos,
+        :sin, :cos, :tan, :sinh, :cosh, :tanh, :asin, :acos, :atan,
         :asinh, :acosh, :atanh, :sec, :csc, :cot, :asec, :acsc, :acot, :sech, :csch,
         :coth, :asech, :acsch, :acoth, :log, :log2, :log10, :log1p, :exp, :exp2, :exp10,
         :expm1, :frexp, :exponent,
     )
     @eval Base.$f(q::QuantUnion) = $f(scalar(q))
+end
+
+#Two-argument atan functions (atand redefinitions are not needed)
+Base.atan(q1::QuantUnion, q2::QuantUnion) = atan(scalar(q1), scalar(q2))
+Base.atan(q1::Number, q2::QuantUnion) = atan(q1, scalar(q2))
+Base.atan(q1::QuantUnion, q2::Number) = atan(scalar(q1), q2)
+
+#Corrections for "degree" versions of functions 
+for f in (:sind, :cosd, :tand, :secd, :cscd, :cotd)
+    @eval Base.$f(q::QuantUnion) = $f(scalar(q)*(180/π))
 end
 
 #Single-argument functions that only operate on values

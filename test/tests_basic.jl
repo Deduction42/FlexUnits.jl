@@ -146,6 +146,11 @@ const AT = AffineTransform{Float64}
     @test iterate(u"kW") == (u"kW", nothing)
     @test (5u"kg/hr")[] == 5u"kg/hr"
 
+    #Degrees 
+    @test sind(30u"°") ≈ 0.5
+    @test cosd(60u"°") ≈ 0.5 
+    @test tand(45u"°") ≈ 1.0
+
 end
 
 @testset "Math on various types" begin
