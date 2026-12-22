@@ -21,6 +21,7 @@ Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
 [compat]
 Aqua = "0.8.19"
 BenchmarkTools = "1.8.0"
+Dates = "1.10"
 ForwardDiff = "1.5.0"
 LinearAlgebra = "1.10"
 OrdinaryDiffEqTsit5 = "2.1.5"
