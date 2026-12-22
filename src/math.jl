@@ -358,7 +358,7 @@ for f in (
 end
 
 #Single-argument funtions that require dimensionless input and produce dimensionless output
-#Note that dimensionless input for angles are "radians" so functiosn like "sind" don't apply
+#Note that dimensionless input for angles are "radians"
 for f in (
         :sin, :cos, :tan, :sinh, :cosh, :tanh, :asin, :acos,
         :asinh, :acosh, :atanh, :sec, :csc, :cot, :asec, :acsc, :acot, :sech, :csch,
@@ -366,6 +366,11 @@ for f in (
         :expm1, :frexp, :exponent,
     )
     @eval Base.$f(q::QuantUnion) = $f(scalar(q))
+end
+
+#Corrections for "degree" versions of functions 
+for f in (:sind, :cosd, :tand, :secd, :cscd, :cotd)
+    @eval Base.$f(q::QuantUnion) = $f(scalar(q)*(180/π))
 end
 
 #Single-argument functions that only operate on values
